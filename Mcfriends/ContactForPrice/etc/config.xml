@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <contact_for_price>
+            <general>
+                <enabled>1</enabled>
+                <label>Contact for Price</label>
+                <hide_add_to_cart>1</hide_add_to_cart>
+            </general>
+        </contact_for_price>
+    </default>
+</config>

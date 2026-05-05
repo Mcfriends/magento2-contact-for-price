@@ -1,0 +1,42 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ */
+$label          = $block->getData('label') ?: 'Contact for Price';
+$hideAddToCart  = (bool)$block->getData('hide_add_to_cart');
+$product        = $block->getData('product');
+?>
+<div class="price-box contact-for-price-box">
+    <span class="price contact-for-price-label">
+        <?= $block->escapeHtml($label) ?>
+    </span>
+</div>
+
+<?php if ($hideAddToCart && $product): ?>
+<script type="text/javascript">
+require(['jquery', 'domReady!'], function ($) {
+    'use strict';
+
+    var productId = '<?= (int)$product->getId() ?>';
+
+    // Hide Add to Cart for this specific product by targeting its form
+    // Works on both list (category) pages and product detail pages
+    function hideCartButton() {
+        // Product detail page
+        $('form#product_addtocart_form').hide();
+
+        // Category / list page — target the wrapper around this price label
+        $('.contact-for-price-box').closest('.product-item-info')
+            .find('.tocart, .action.tocart, form[action*="checkout/cart/add"]')
+            .hide();
+    }
+
+    hideCartButton();
+
+    // Re-run on ajax-driven page changes (e.g. infinite scroll, layered nav)
+    $(document).on('contentUpdated', function () {
+        hideCartButton();
+    });
+});
+</script>
+<?php endif; ?>
